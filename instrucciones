@@ -1,0 +1,49 @@
+# Instrucciones
+url : https://www.youtube.com/watch?v=jXx-TMAjopE
+1. Instalar el proyecto
+npx create-next-app@latest ticket-app
+
+2. Global.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+3. ORM Prisma
+
+npm install prisma --save-dev
+npx prisma init
+
+verificar .env DATABASE_URL="postgresql://postgres:k1212@@localhost:5432/ticket-next?schema=public"
+
+4. Generar el cliente de prisma
+model ticket{
+  id String @id @default(cuid())
+  title String
+  description String?
+  status Status @default(TODO)
+  assignedTo String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+enum Status{
+  TODO,
+  IN_PROGRESS
+  DONE
+  REJECTED
+}
+
+5. correr migracion
+npx prisma migrate dev --name init
+
+6. npx prisma generate
+
+
+7. zod.dev para alidaciones
+npm add zod
+
+
+
+
+8. Shacdn/ui
+https://ui.shadcn.com/docs/installation/next
+npx shadcn@latest init
